@@ -220,6 +220,19 @@ Unit tests cover logic. Integration tests cover wiring. E2E tests cover critical
 
 ---
 
+### Browser Suites
+A suite that drives a browser fails for two reasons that are not bugs: tests that share data, and waits that guess. (Measured 2026-12-17 on two repositories: both were behind most of the runs that had to be repeated.)
+
+**Rules**:
+- One worker, one set of data. The project, the database and the saved session come from one helper that reads the worker's index; no test file names them
+- A test never reads what another file wrote. It plants its own data, or uses a seed nobody writes to
+- Wait for a condition (a row, a response, an enabled button), never for a number of milliseconds
+- The whole run goes against a production build: a development server compiles while you measure it. A one-worker smoke run may stay on the development server, where `WORKFLOW.md` says so
+- `trace` only on the first retry, when more than two workers share the machine
+- The worker count is measured: the fastest whole run that is green twice in a row
+
+---
+
 ## 🔀 Git & Versioning
 
 ### Commit Messages
@@ -259,15 +272,18 @@ How many commits to make is WORKFLOW.md's call: one per session. When a session 
 
 ## 🎨 Design System
 
-Before implementing any UI feature, read **DESIGN.md** — it is the authoritative source for:
-- OKLCH color tokens and semantic color names
-- Typography scale with exact values (`text-[44px]`, `text-[22px]`, `font-mono`, etc.)
-- Layout vocabulary (`desktop:grid-cols-[2fr_1fr]`, hero patterns, `divide-y` lists)
-- Breakpoint rules (`desktop:` at 1440px — never use `lg:` for wide-screen layouts)
-- Animation standards (spring physics: stiffness 400, damping 35)
-- Anti-patterns (no decorative progress bars, no nested card-within-card, no hardcoded hex colors)
+Before implementing any UI feature, read **DESIGN.md** — it is the authoritative source for the
+project's visual system:
+- Color tokens and their semantic names
+- The typography scale, with its exact values
+- The layout vocabulary (grids, hero patterns, lists)
+- The breakpoint rules
+- The motion standards
+- The anti-patterns
 
-CLAUDE.md contains a summary of design intent; DESIGN.md is the full spec.
+The exact values differ from project to project and live only there: never copy them from another
+repo or from memory. CLAUDE.md keeps the pointer to DESIGN.md (and to PRODUCT.md, where it exists);
+DESIGN.md is the full spec.
 
 ---
 

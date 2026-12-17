@@ -20,7 +20,8 @@ import type { APIResponse, Page } from '@playwright/test';
  *
  * Why here and nowhere else: a spec that spells the path itself keeps working
  * until the day the file moves or a worker gets its own copy, and then every
- * spec has to be found and fixed (WORKFLOW.md § 2, obligation 4).
+ * spec has to be found and fixed (WORKFLOW.md § 2, «The suite and every long
+ * run»).
  */
 export const AUTH_STATE = {
   /** SEED_USER. */

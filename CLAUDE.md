@@ -1,7 +1,7 @@
 # CLAUDE.md — segnaprezzi
 
 > Prima di iniziare qualunque sessione di lavoro su questo repo, leggi
-> `WORKFLOW.md` — regole di sessione, branch/commit, e collaudo guidato.
+> `WORKFLOW.md` — regole di sessione, branch/commit, e il collaudo di ogni modifica.
 > Vincolante quanto questo file.
 
 **segnaprezzi** — your personal inflation index. Photograph supermarket shelf
@@ -123,14 +123,15 @@ stores: a product has one price a month wherever it was bought.
    `total_price_cents` (euro cents), `unit_price_milli` (milli-euros per base
    unit kg/L/piece).
 3. **Quality gates before every commit**: `pnpm lint`, `pnpm typecheck`,
-   `pnpm test` — all green. Playwright E2E before completing any user-facing
-   flow work.
+   `pnpm test` and, last, the browser suite, all green, in the order of
+   `WORKFLOW.md` § 3.
 4. **Conventional commits** (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`);
    subject ≤72 chars, imperative, no period.
-5. **End of session**: write `SESSION_NOTES.md` (Cosa / Perché / Nota), use it
-   to fold the session's findings into this file and `AGENTS.md`, then delete
-   it. It is a scratch handoff, never committed — the durable docs are where
-   the reasoning has to end up.
+5. **`SESSION_NOTES.md`** (Cosa / Perché / Nota / Dove va): created at the
+   start of the session, emptied into this file, `AGENTS.md` and the guides
+   by the documents step before the gates, then deleted (`WORKFLOW.md` rule 9,
+   2026-12-17). Never committed: the durable docs are where the reasoning has
+   to end up.
 6. UI work: `DESIGN.md` is the authoritative design spec (and `PRODUCT.md`
    the product truth the impeccable skill reads) — read it before touching
    any UI.
