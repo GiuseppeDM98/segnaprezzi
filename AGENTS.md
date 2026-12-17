@@ -21,7 +21,7 @@ know before opening one. Session rules are in `WORKFLOW.md`.
 
 **Reading order for any session**:
 `CLAUDE.md` (state) → `WORKFLOW.md` (session/collaboration rules — branch,
-commit, and guided-collaudo discipline) → this file (conventions) →
+commit, and the verification every change goes through) → this file (conventions) →
 `DEVELOPMENT_GUIDELINES.md` and `COMMENTS.md` (general discipline)
 → the guide in `docs/guide/` for the domain you touch
 → **`DESIGN.md`** whenever the session touches anything under
